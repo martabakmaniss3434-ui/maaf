@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maaf Ya Teteh 🥺</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff3b0);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: #fff;
+      max-width: 420px;
+      width: 90%;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      animation: fadeIn 1.2s ease;
+      border: 4px dashed #ff8fab;
+    }
+    h1 {
+      color: #ff5d8f;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #444;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .emoji {
+      font-size: 52px;
+      animation: wiggle 1.2s infinite;
+      margin: 15px 0;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    button {
+      background: #ff5d8f;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, left 0.2s, top 0.2s;
+      position: relative;
+    }
+    button:hover {
+      transform: scale(1.08);
+    }
+    .angry {
+      background: #adb5bd;
+      position: absolute;
+    }
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #ff5d8f;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .love-page {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik lucu & manis -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c2a0f1c0d.mp3?filename=ukulele-happy-110997.mp3" type="audio/mpeg">
+  </audio>  <!-- Efek suara yeay -->  <audio id="yeaySound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_6c1e3e0b5c.mp3?filename=success-fanfare-trumpets-6185.mp3" type="audio/mpeg">
+  </audio>  <!-- Halaman 1 -->  <div class="card" id="page1">
+    <h1>Maaf Ya Teteh 🥺</h1>
+    <div class="emoji">🐣💗</div>
+    <p>
+      Teteh… aku tahu aku bikin teteh kesel 😔<br />
+      Aku sadar aku salah dan nggak peka.<br /><br />
+      Tapi sumpah ya…<br />
+      <b>aku sayang teteh</b> dan nggak mau bikin teteh sedih lagi.
+    </p><div class="buttons" id="btnArea">
+  <button onclick="maafin()">Iya aku maafin 💕</button>
+  <button class="angry" id="angryBtn">Masih marah 😤</button>
+</div>
+
+<div id="message"></div>
+
+  </div>  <!-- Halaman 2 -->  <div class="card love-page" id="page2">
+    <h1>Aku Sayang Teteh 💖</h1>
+    <div class="emoji">🧸💞</div>
+    <p>
+      Makasih ya teteh sudah maafin aku 🥹<br />
+      Aku nggak janji sempurna,<br />
+      tapi aku janji selalu usaha jadi lebih baik.<br /><br />
+      <b>Aku sayang teteh segunung 🏔️💗</b>
+    </p>
+  </div>  <script>
+    const angryBtn = document.getElementById('angryBtn');
+    const area = document.getElementById('btnArea');
+
+    angryBtn.addEventListener('mouseenter', () => {
+      const areaRect = area.getBoundingClientRect();
+      const maxX = areaRect.width - angryBtn.offsetWidth;
+      const maxY = areaRect.height - angryBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      angryBtn.style.left = x + 'px';
+      angryBtn.style.top = y + 'px';
+    });
+
+    function maafin() {
+      const yeaySound = document.getElementById('yeaySound');
+      yeaySound.currentTime = 0;
+      yeaySound.play();
+
+      setTimeout(() => {
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('page2').style.display = 'block';
+      }, 600);
+    }
+  </script></body>
+</html>
